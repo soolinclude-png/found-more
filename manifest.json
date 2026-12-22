@@ -2,19 +2,22 @@
   "name": "สินค้าเจอเพิ่ม",
   "short_name": "สินค้าเจอเพิ่ม",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#e9edf2",
   "theme_color": "#111827",
   "icons": [
     {
-      "src": "https://i.postimg.cc/tCG7pcDp/logo1.png",
+      "src": "./logo1.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "https://i.postimg.cc/tCG7pcDp/logo1.png",
+      "src": "./logo1.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
