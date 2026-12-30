@@ -19,4 +19,8 @@
       var base = "https://script.google.com/macros/s/AKfycbzj_10ZGFUa232NCM-8VbBJcf1nd7TuA4yTfod3kDkwxBimzoKP0GxE98R1M4r4kyhkvA/exec";
       var search = window.location.search || "";
       var hash = window.location.hash || "";
-      document.getElementById("appFrame").src = base + search
+      document.getElementById("appFrame").src = base + search + hash;
+    })();
+  </script>
+</body>
+</html>
