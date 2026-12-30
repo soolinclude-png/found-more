@@ -11,12 +11,35 @@
   <style>
     html, body, iframe { margin: 0; padding: 0; width: 100%; height: 100%; border: 0; overflow: hidden; }
   </style>
+  <script>
+    (function () {
+      const ua = navigator.userAgent || "";
+      const isLine = /Line\//i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+
+      if (!isLine) return;
+
+      if (isAndroid) {
+        const targetUrl = window.location.href.replace(/^https?:\/\//, "");
+        window.location.replace(
+          "intent://" + targetUrl + "#Intent;scheme=https;package=com.android.chrome;end"
+        );
+        return;
+      }
+
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("openExternalBrowser") !== "1") {
+        url.searchParams.set("openExternalBrowser", "1");
+        window.location.replace(url.toString());
+      }
+    })();
+  </script>
 </head>
 <body>
   <iframe id="appFrame" allow="camera; clipboard-write"></iframe>
   <script>
     (function () {
-      var base = "https://script.google.com/macros/s/AKfycbzj_l0ZGFUa232NCM-8VbBJcflnd7TuA4yTfod3kDkwxBimzoKP0GxE98RlM4r4kyhkvA/exec";
+      var base = "https://script.google.com/macros/s/AKfycbzj_10ZGFUa232NCM-8VbBJcf1nd7TuA4yTfod3kDkwxBimzoKP0GxE98R1M4r4kyhkvA/exec";
       var search = window.location.search || "";
       var hash = window.location.hash || "";
       document.getElementById("appFrame").src = base + search + hash;
