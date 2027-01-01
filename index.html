@@ -29,12 +29,11 @@
   <iframe id="appFrame" allow="camera; clipboard-write"></iframe>
   <script>
     (function () {
-      var base = "https://script.google.com/macros/s/AKfycbzj_l0ZGFUa232NCM-8VbBJcflnd7TuA4yTfod3kDkwxBimzoKP0GxE98RlM4r4kyhkvA/exec";
+      var base = "https://script.google.com/macros/s/AKfycbwo7Ygu0xtJK2DiqTS-DB5Qtt0CdYFs1gAgmTks2A55M1EjnzFB3_g4rUhwrF0GiLfWKA/exec";
       var urlParams = new URLSearchParams(window.location.search);
-      
-      // ลบพารามิเตอร์ openExternalBrowser ออกก่อนส่งต่อให้ Google Apps Script เพื่อความสะอาดของ URL
+
       urlParams.delete("openExternalBrowser");
-      
+
       var search = urlParams.toString() ? "?" + urlParams.toString() : "";
       var hash = window.location.hash || "";
       document.getElementById("appFrame").src = base + search + hash;
